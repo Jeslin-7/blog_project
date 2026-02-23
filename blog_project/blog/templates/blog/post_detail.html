@@ -1,0 +1,25 @@
+{% extends 'blog/base.html' %}
+{% block content %}
+
+<h2>{{ post.title }}</h2>
+<p>{{ post.content }}</p>
+
+<hr>
+
+<h4>Comments</h4>
+
+{% for comment in comments %}
+    <p><strong>{{ comment.user.username }}</strong>: {{ comment.content }}</p>
+{% empty %}
+    <p>No comments yet.</p>
+{% endfor %}
+
+{% if user.is_authenticated %}
+<form method="POST">
+    {% csrf_token %}
+    {{ form.as_p }}
+    <button class="btn btn-primary">Add Comment</button>
+</form>
+{% endif %}
+
+{% endblock %}
